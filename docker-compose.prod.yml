@@ -35,27 +35,6 @@ services:
       options:
         max-size: 5m
         max-file: "3"
-  # Queue workers (supervisord): same image as app, no php-fpm.
-  # Lower CPU weight so that, under contention, php-fpm requests win.
-  worker:
-    build:
-      context: ./
-      dockerfile: app-prod.dockerfile
-    container_name: buzzer_worker
-    command: ["/usr/bin/supervisord"]
-    volumes:
-      - app:/var/www
-      - appVendor:/var/www/vendor
-      - appLogs:/var/www/storage/logs
-    cpu_shares: 256
-    stop_grace_period: 75s
-    restart: always
-    network_mode: "bridge"
-    logging:
-      driver: "json-file"
-      options:
-        max-size: 5m
-        max-file: "3"
   nodejs:
     build:
       context: ./

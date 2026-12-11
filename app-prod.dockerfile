@@ -11,9 +11,9 @@ RUN docker-php-ext-install pdo_mysql opcache
 RUN pecl install redis
 RUN docker-php-ext-enable redis
 
-# supervisor is used only by the queue worker container (see docker-compose.prod.yml)
 RUN apt-get install -y supervisor
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+CMD ["/usr/bin/supervisord"]
 
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
@@ -27,6 +27,5 @@ WORKDIR /var/www
 
 USER www-data
 
-# Default: php-fpm serving the web container.
-# The worker container overrides this command with supervisord.
-CMD ["php-fpm", "-F"]
+
+
