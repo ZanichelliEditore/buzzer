@@ -116,6 +116,9 @@
 - name: Restart app container
   command: "docker restart buzzer_app"
 
+- name: Restart worker container
+  command: "docker restart -t 75 buzzer_worker"
+
 - name: Create crontab job to run laravel scheduler
   ansible.builtin.cron:
     name: "Run laravel scheduler"
